@@ -1,0 +1,235 @@
+/* One cqw is 1% of the sheet's width, so the same certificate works as a small
+   preview and as an A4 page. On A4, 1cqw is 2.97 mm. */
+
+.sheet {
+  container-type: inline-size;
+  aspect-ratio: 297 / 210;
+  width: 100%;
+  background: #fff;
+  color: #17233c;
+  font-family: Archivo, system-ui, sans-serif;
+  print-color-adjust: exact;
+}
+
+.sheet p,
+.sheet h2 {
+  margin: 0;
+  max-width: none;
+}
+
+.sheet-page {
+  box-sizing: border-box;
+  display: grid;
+  grid-template: 2cqw 1fr 2cqw / 2cqw 1fr 2cqw;
+  height: 70.7cqw;
+  padding: 1.7cqw;
+  line-height: 1.15;
+}
+
+/* Zone marks between the two frame lines */
+
+.sheet-zones {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border: .07cqw solid;
+  font-size: 1.15cqw;
+}
+
+.sheet-zones span {
+  display: grid;
+  place-items: center;
+}
+
+.sheet-zones span + span {
+  border-left: .07cqw solid;
+}
+
+.sheet-top,
+.sheet-bottom {
+  grid-column: 1 / -1;
+}
+
+/* The thick inner frame already draws these sides. */
+.sheet-top { border-bottom: 0; }
+.sheet-bottom { border-top: 0; }
+.sheet-left { border-right: 0; }
+.sheet-right { border-left: 0; }
+
+.sheet-left,
+.sheet-right {
+  grid-auto-flow: row;
+  grid-auto-rows: 1fr;
+}
+
+.sheet-left span + span,
+.sheet-right span + span {
+  border: 0;
+  border-top: .07cqw solid;
+}
+
+/* The drawing */
+
+.sheet-frame {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  border: .25cqw solid;
+  min-width: 0;
+}
+
+.sheet-part {
+  position: absolute;
+  top: 3.4cqw;
+  right: 3.4cqw;
+  width: 41cqw;
+  opacity: .22;
+}
+
+.sheet-text {
+  position: relative;
+  align-self: center;
+  padding: 0 4.6cqw;
+  font-size: 2cqw;
+}
+
+.sheet-kind {
+  position: absolute;
+  top: -9.5cqw;
+  font-size: 2.3cqw;
+  font-weight: 600;
+  font-stretch: 112%;
+}
+
+.sheet-measured {
+  width: fit-content;
+  max-width: 100%;
+  margin: .7cqw 0 1.5cqw;
+}
+
+.sheet .sheet-name {
+  font-size: calc(var(--name-size) * 1cqw);
+  font-weight: 680;
+  font-stretch: 114%;
+  line-height: 1.06;
+  letter-spacing: -.012em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* A dimension line: end marks, arrow heads, and the hours in the middle */
+
+.sheet-length {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 3.4cqw;
+  margin-top: 1cqw;
+  border: solid #c8401a;
+  border-width: 0 .1cqw;
+  color: #c8401a;
+  font-weight: 600;
+  background:
+    conic-gradient(from 72deg at 0 50%, currentcolor 36deg, transparent 0) left / 1.5cqw 1cqw no-repeat,
+    conic-gradient(from 252deg at 100% 50%, currentcolor 36deg, transparent 0) right / 1.5cqw 1cqw no-repeat,
+    linear-gradient(currentcolor, currentcolor) center / 100% .1cqw no-repeat;
+}
+
+.sheet-length span {
+  padding: 0 1.1cqw;
+  background: #fff;
+}
+
+.sheet .sheet-title {
+  max-width: 78cqw;
+  margin-top: .6cqw;
+  font-size: calc(var(--title-size) * 1cqw);
+  font-weight: 600;
+  font-stretch: 106%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Title block */
+
+.sheet-block {
+  position: relative;
+  display: grid;
+  grid-template: repeat(2, 6.6cqw) / 1.25fr 1.15fr 13.2cqw 1fr;
+  grid-auto-flow: column;
+  background: #fff;
+  border-top: .25cqw solid;
+}
+
+.sheet-cell {
+  display: flex;
+  flex-direction: column;
+  gap: .35cqw;
+  min-width: 0;
+  padding: .8cqw 1.1cqw;
+  overflow-wrap: anywhere;
+}
+
+.sheet-cell + .sheet-cell {
+  border-left: .07cqw solid;
+}
+
+.sheet-cell small {
+  font-size: 1.15cqw;
+  font-stretch: 88%;
+}
+
+.sheet-cell strong {
+  font-size: 1.6cqw;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.sheet .sheet-date,
+.sheet .sheet-address {
+  border-top: .07cqw solid;
+}
+
+.sheet .sheet-date {
+  border-left: 0;
+}
+
+/* The space between the label and the name is for a signature by hand. */
+.sheet-signer {
+  grid-row: span 2;
+}
+
+.sheet-signer strong {
+  margin-top: auto;
+}
+
+.sheet-signer span {
+  font-size: 1.3cqw;
+}
+
+.sheet-qr {
+  grid-row: span 2;
+  padding: 1.4cqw;
+}
+
+.sheet-address strong {
+  font-size: 1.25cqw;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  .sheet {
+    width: 297mm;
+    height: 210mm;
+    break-after: page;
+    break-inside: avoid;
+  }
+
+  .sheet:last-child {
+    break-after: auto;
+  }
+}

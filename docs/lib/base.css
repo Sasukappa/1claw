@@ -1,0 +1,199 @@
+/* Shared by the organiser's app and the check page */
+
+@font-face {
+  font-family: Archivo;
+  src: url(../fonts/archivo-latin.woff2) format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Archivo;
+  src: url(../fonts/archivo-latin-ext.woff2) format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  unicode-range: U+100-2BA, U+2BC, U+2C7, U+300-309, U+323, U+1E00-1E9E, U+1EF2-1EF9, U+20A0-20AB, U+20AD-20C0, U+2113;
+}
+
+:root {
+  --ink: #17233c;
+  --soft: #55606f;
+  --line: #d3d7d3;
+  --edge: #7d8794;
+  --panel: #fbfbf8;
+  --mat: #1d5c50;
+  --good: #16693f;
+  --bad: #ad2318;
+  --mark: #c8401a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--panel);
+  font: 1rem/1.5 Archivo, system-ui, sans-serif;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.2;
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-stretch: 108%;
+}
+
+h1:focus {
+  outline: none; /* only focused by script, so screen readers announce the page */
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+p {
+  margin: 0;
+  max-width: 62ch;
+}
+
+a {
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+
+button:hover,
+.button:hover {
+  border-color: var(--ink);
+  background: #eef0ec;
+}
+
+.primary {
+  border-color: var(--ink);
+  color: #fff;
+  background: var(--ink);
+}
+
+.primary:hover {
+  background: #2b3b5c;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .55rem .7rem;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  color: inherit;
+  background: #fff;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--mark);
+  outline-offset: 2px;
+}
+
+/* Panel on one side, the certificate on a cutting mat on the other */
+
+.bench {
+  display: grid;
+  min-height: 100dvh;
+}
+
+.mat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: clamp(1rem, 4vw, 3.5rem);
+  color: #fff;
+  background: var(--mat);
+  background-image:
+    linear-gradient(#ffffff2b 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff2b 1px, transparent 1px),
+    linear-gradient(#ffffff12 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff12 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+
+.mat .sheet {
+  max-width: 62rem;
+  box-shadow: 0 1px 2px #0004, 0 12px 32px #0003;
+}
+
+@media (min-width: 62rem) {
+  .bench {
+    grid-template-columns: minmax(27rem, 34rem) minmax(0, 1fr);
+  }
+
+  .mat {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: none;
+  }
+
+  .bench,
+  .mat {
+    display: block;
+    position: static;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .mat .sheet {
+    max-width: none;
+    box-shadow: none;
+  }
+}
