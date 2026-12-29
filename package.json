@@ -1,0 +1,16 @@
+{
+  "name": "workshop-certificates",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Workshop certificates that anyone can check, approved by a person in 1claw",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "demo": "node server.js --demo",
+    "test": "node --test"
+  }
+}

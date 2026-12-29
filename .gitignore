@@ -1,0 +1,7 @@
+# Your 1claw key
+.env
+
+# Participants' names and certificate links
+data/
+
+*.tmp
